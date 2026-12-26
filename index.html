@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edad Canina</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101116;
+  color: #f5f5f7;
+}
+
+/* SPLASH SCREEN */
+
+#splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.splash-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chatgpt-logo {
+  width: 68px;
+  height: 68px;
+  opacity: 0;
+  animation: logoIntro 1s ease forwards;
+}
+
+.powered {
+  font-size: 14px;
+  font-weight: 300;
+  color: #ccc;
+  margin: 25px 0 30px;
+  opacity: 0;
+  animation: textIntro .5s ease-in-out .35s forwards;
+}
+
+.powered i {
+  color: white;
+}
+
+.continue-button {
+  background: white;
+  color: black;
+  border: none;
+  border-radius: 50px;
+  padding: 13px 42px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0;
+  animation: buttonIntro .5s ease .8s forwards;
+}
+
+.continue-button:hover {
+  background: #e5e5e5;
+}
+
+@keyframes logoIntro {
+  from {
+    opacity: 0;
+    transform: rotate(-180deg) scale(.1);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes textIntro {
+  from {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes buttonIntro {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* CONTENIDO PRINCIPAL */
+
+.container {
+  width: min(700px, 90%);
+  margin: auto;
+}
+
+header {
+  padding: 35px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #303038;
+}
+
+.logo {
+  font-weight: 800;
+  letter-spacing: -1px;
+  font-size: 20px;
+}
+
+.tag {
+  color: #aaa;
+  font-size: 12px;
+}
+
+.intro {
+  padding: 75px 0 45px;
+}
+
+.intro small {
+  color: #a78bfa;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+h1 {
+  font-size: clamp(38px, 8vw, 65px);
+  letter-spacing: -3px;
+  line-height: 1.05;
+  margin: 20px 0;
+}
+
+.description {
+  color: #aaa;
+  line-height: 1.7;
+  max-width: 480px;
+}
+
+.questions {
+  padding: 30px;
+  background: #1b1c24;
+  border: 1px solid #30313a;
+  border-radius: 16px;
+  margin-bottom: 60px;
+}
+
+.questions h2 {
+  font-size: 17px;
+  margin-top: 0;
+}
+
+.question {
+  margin: 25px 0;
+}
+
+.question label {
+  display: block;
+  font-size: 13px;
+  color: #aaa;
+  margin-bottom: 10px;
+}
+
+.question select {
+  width: 100%;
+  padding: 13px;
+  color: white;
+  background: #282932;
+  border: 1px solid #41424c;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.continue {
+  background: #a78bfa;
+  border: 0;
+  border-radius: 8px;
+  padding: 14px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+}
+
+.calculator-section {
+  padding: 30px 0 80px;
+}
+
+.calculator-section h2 {
+  font-size: 26px;
+  letter-spacing: -1px;
+}
+
+.calculator-section > p {
+  color: #aaa;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+/* CALCULADORA SIN ESTILOS */
+
+.calculator {
+  background: white;
+  color: black;
+  padding: 20px;
+  border-radius: 0;
+  font-family: Arial, sans-serif;
+}
+
+.calculator label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.calculator input {
+  display: block;
+  margin-bottom: 15px;
+}
+
+.calculator output {
+  display: block;
+  margin-top: 5px;
+}
+
+footer {
+  border-top: 1px solid #303038;
+  padding: 25px 0;
+  color: #777;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PANTALLA INICIAL -->
+
+<div id="splash">
+  <div class="splash-content">
+
+    <svg
+      class="chatgpt-logo"
+      xmlns="http://w3.org"
+      viewBox="0 0 24 24"
+      width="48"
+      height="48"
+      fill="#fff"
+    >
+      <path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/>
+    </svg>
+
+    <p class="powered">
+      Powered by <i>ChatGPT</i>
+    </p>
+
+    <button class="continue-button" onclick="enterApp()">
+      Continue
+    </button>
+
+  </div>
+</div>
+
+<!-- PÁGINA CANINE -->
+
+<div class="container">
+
+  <header>
+    <div class="logo">CANINE.</div>
+    <div class="tag">CIENCIA · CURIOSIDAD</div>
+  </header>
+
+  <section class="intro">
+    <small>Una cuestión de edad</small>
+    <h1>¿Cuántos años tendría tu perro?</h1>
+    <p class="description">
+      Los perros no envejecen al mismo ritmo que los humanos.
+      Descubre a cuántos años humanos equivale su edad.
+    </p>
+  </section>
+
+  <section class="questions" id="questions">
+    <h2>Primero, conozcamos a tu perro.</h2>
+    <p class="description">Unas preguntas antes de comenzar.</p>
+
+    <div class="question">
+      <label for="size">¿Qué tamaño tiene?</label>
+      <select id="size">
+        <option>Pequeño</option>
+        <option>Mediano</option>
+        <option>Grande</option>
+        <option>Gigante</option>
+      </select>
+    </div>
+
+    <div class="question">
+      <label for="breed">¿Qué raza es?</label>
+      <select id="breed">
+        <option>Sin raza definida</option>
+        <option>Labrador</option>
+        <option>Golden Retriever</option>
+        <option>Pastor Alemán</option>
+        <option>Chihuahua</option>
+        <option>Otro</option>
+      </select>
+    </div>
+
+    <div class="question">
+      <label for="gender">¿Es macho o hembra?</label>
+      <select id="gender">
+        <option>Macho</option>
+        <option>Hembra</option>
+      </select>
+    </div>
+
+    <button class="continue" onclick="showCalculator()">
+      Continuar →
+    </button>
+  </section>
+
+  <section class="calculator-section" id="calculatorSection" hidden>
+    <h2>Calculadora de edad</h2>
+    <p>Introduce la edad de tu perro para obtener su equivalencia humana.</p>
+
+    <div class="calculator">
+      <label for="dogAge">Edad de tu perro (años)</label>
+
+      <input
+        type="number"
+        id="dogAge"
+        min="0"
+        max="100"
+        step="0.1"
+        placeholder="Ej: 5"
+      >
+
+      <output id="result">Introduce una edad.</output>
+    </div>
+  </section>
+
+  <footer>
+    CANINE. · Calculadora orientativa de edad canina.
+  </footer>
+
+</div>
+
+<script>
+
+/* ENTRADA */
+
+function enterApp() {
+  const splash = document.getElementById("splash");
+
+  splash.style.transition = "opacity .5s ease";
+  splash.style.opacity = "0";
+
+  setTimeout(() => {
+    splash.remove();
+  }, 500);
+}
+
+/* MOSTRAR CALCULADORA */
+
+function showCalculator() {
+  document.getElementById("questions").hidden = true;
+
+  const section = document.getElementById("calculatorSection");
+  section.hidden = false;
+
+  section.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+/* CÁLCULO */
+
+const input = document.getElementById("dogAge");
+const output = document.getElementById("result");
+
+input.addEventListener("input", function() {
+  const age = Number(input.value);
+
+  if (input.value === "" || age < 0 || age > 100) {
+    output.textContent = "Introduce una edad válida.";
+    return;
+  }
+
+  let humanAge;
+
+  if (age <= 1) {
+    humanAge = 15 * age;
+  } else if (age <= 2) {
+    humanAge = 15 + 9 * (age - 1);
+  } else {
+    humanAge = 24 + 4 * (age - 2);
+  }
+
+  output.textContent =
+    "Edad humana equivalente: " +
+    Number(humanAge.toFixed(1)) +
+    " años.";
+});
+
+</script>
+
+</body>
+</html>
